@@ -20,14 +20,15 @@ const Home = () => {
     // empty box goes back to one line, anything taller than one line expands
     if (text === '') {
       setIsExpanded(false)
-    } else if (el.scrollHeight > 34) { setIsExpanded(true) }
-
+    } else if (el.scrollHeight > 34) {
+      setIsExpanded(true)
+    }
   }, [text, isExpanded])
 
   return (
-    // on phone: fills the space under the header instead of min-h-screen, and stretches the column
+    // on phone, it fills the space under the header instead of min-h-screen, and stretches the column
     <div className='min-h-screen flex items-center justify-center max-md:min-h-0 max-md:flex-1 max-md:items-stretch'>
-      {/* on phone: everything stacks at the bottom with justify-end*/}
+      {/* on phone, everything stacks at the bottom with justify-end*/}
       <div className="flex flex-col gap-[30px] w-full items-center max-md:justify-end max-md:gap-[20px] max-md:pb-[10px]">
         {/* auto margins on phone push the heading to the middle of the empty space*/}
         <h1 className='font-normal text-[24px] max-md:order-1 max-md:my-auto'>Where should we begin?</h1>
